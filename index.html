@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bringing Motion Back — Supplementary Visual Comparisons</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Syne:wght@400..800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-deep: #07070e;
+            --bg-primary: #0b0b14;
+            --bg-elevated: #111120;
+            --bg-card: #161622;
+            --bg-card-hover: #1c1c2e;
+            --accent: #d4a853;
+            --accent-dim: rgba(212, 168, 83, 0.10);
+            --accent-glow: rgba(212, 168, 83, 0.20);
+            --baseline: #6e7a8a;
+            --ours: #d4a853;
+            --green: #4ade80;
+            --text-primary: #e8e8f0;
+            --text-secondary: #9494ac;
+            --text-muted: #5a5a70;
+            --border: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(255, 255, 255, 0.10);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Newsreader', Georgia, serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Film grain overlay */
+        .grain {
+            position: fixed; inset: 0; z-index: 9999;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 256px 256px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 16px 40px;
+            display: flex; align-items: center; justify-content: space-between;
+            background: rgba(7, 7, 14, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            font-family: 'Syne', sans-serif;
+            transition: transform 0.3s ease;
+        }
+        nav .logo {
+            font-weight: 700; font-size: 14px; letter-spacing: 0.08em;
+            text-transform: uppercase; color: var(--accent);
+        }
+        nav .nav-links { display: flex; gap: 32px; }
+        nav .nav-links a {
+            font-size: 13px; font-weight: 500; color: var(--text-secondary);
+            text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase;
+            transition: color 0.2s;
+        }
+        nav .nav-links a:hover { color: var(--text-primary); }
+
+        /* Global speed control in nav */
+        .speed-control {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 12px; color: var(--text-muted);
+            font-family: 'Fira Code', monospace;
+        }
+        .speed-btn {
+            padding: 4px 10px; border: 1px solid var(--border);
+            background: transparent; color: var(--text-secondary);
+            border-radius: 4px; cursor: pointer; font-family: 'Fira Code', monospace;
+            font-size: 11px; transition: all 0.2s;
+        }
+        .speed-btn:hover { border-color: var(--border-hover); color: var(--text-primary); }
+        .speed-btn.active {
+            border-color: var(--accent); color: var(--accent);
+            background: var(--accent-dim);
+        }
+
+        /* Sections */
+        section { padding: 100px 40px; max-width: 1400px; margin: 0 auto; }
+        @media (max-width: 768px) { section { padding: 60px 20px; } }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(212, 168, 83, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-badge {
+            font-family: 'Fira Code', monospace;
+            font-size: 12px; color: var(--accent);
+            letter-spacing: 0.12em; text-transform: uppercase;
+            margin-bottom: 32px;
+            padding: 6px 16px;
+            border: 1px solid rgba(212, 168, 83, 0.25);
+            border-radius: 100px;
+        }
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(40px, 6vw, 80px);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            max-width: 900px;
+            margin-bottom: 24px;
+        }
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--accent), #f0d890);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero .subtitle {
+            font-size: clamp(16px, 2vw, 20px);
+            color: var(--text-secondary);
+            max-width: 640px;
+            margin-bottom: 48px;
+            font-style: italic;
+        }
+
+        /* Stats strip */
+        .stats-strip {
+            display: flex; gap: 1px; margin-top: 20px;
+            background: var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            width: 100%; max-width: 800px;
+        }
+        .stat-item {
+            flex: 1;
+            padding: 28px 24px;
+            background: var(--bg-elevated);
+            text-align: center;
+            transition: background 0.3s;
+        }
+        .stat-item:hover { background: var(--bg-card); }
+        .stat-value {
+            font-family: 'Syne', sans-serif;
+            font-size: 32px; font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            font-size: 12px; color: var(--text-muted);
+            font-family: 'Syne', sans-serif;
+            letter-spacing: 0.06em; text-transform: uppercase;
+        }
+
+        /* Section headers */
+        .section-header {
+            margin-bottom: 60px;
+        }
+        .section-header .label {
+            font-family: 'Fira Code', monospace;
+            font-size: 12px; color: var(--accent);
+            letter-spacing: 0.12em; text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .section-header h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+            margin-bottom: 16px;
+        }
+        .section-header p {
+            font-size: 17px; color: var(--text-secondary);
+            max-width: 640px;
+        }
+
+        /* Comparison card */
+        .comparison-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-bottom: 40px;
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .comparison-card.visible {
+            opacity: 1; transform: translateY(0);
+        }
+        .comparison-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .card-header {
+            display: flex; align-items: flex-start; gap: 16px;
+            margin-bottom: 24px;
+        }
+        .card-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 14px; font-weight: 700;
+            color: var(--accent);
+            background: var(--accent-dim);
+            padding: 4px 12px;
+            border-radius: 6px;
+            flex-shrink: 0;
+            line-height: 1.6;
+        }
+        .card-prompt {
+            font-size: 15px; color: var(--text-secondary);
+            line-height: 1.65;
+            font-style: italic;
+        }
+
+        .video-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        @media (max-width: 768px) {
+            .video-pair { grid-template-columns: 1fr; }
+        }
+
+        .video-wrapper {
+            position: relative;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: #000;
+        }
+        .video-wrapper video {
+            width: 100%; display: block;
+            border-radius: var(--radius-sm);
+        }
+        .video-label {
+            position: absolute; top: 12px; left: 12px;
+            font-family: 'Syne', sans-serif;
+            font-size: 13px; font-weight: 700;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            padding: 8px 16px;
+            border-radius: 8px;
+            z-index: 2;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+        .video-label.baseline {
+            background: rgba(220, 60, 60, 0.25);
+            color: #ff8a8a;
+            border: 1px solid rgba(220, 60, 60, 0.45);
+            text-shadow: 0 0 12px rgba(220, 60, 60, 0.3);
+        }
+        .video-label.ours {
+            background: rgba(74, 222, 128, 0.2);
+            color: #4ade80;
+            border: 1px solid rgba(74, 222, 128, 0.45);
+            text-shadow: 0 0 12px rgba(74, 222, 128, 0.3);
+        }
+
+        /* Playback controls */
+        .playback-controls {
+            display: flex; align-items: center; gap: 12px;
+        }
+        .play-btn {
+            width: 36px; height: 36px;
+            border: 1px solid var(--border-hover);
+            border-radius: 50%;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .play-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-dim);
+        }
+        .play-btn svg { width: 14px; height: 14px; }
+
+        .progress-track {
+            flex: 1; height: 4px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 2px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #f0d890);
+            border-radius: 2px;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+        .progress-track:hover .progress-fill {
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        .time-display {
+            font-family: 'Fira Code', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            min-width: 40px;
+            text-align: right;
+        }
+
+        /* Tables */
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .table-container {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        .table-title {
+            padding: 20px 28px;
+            font-family: 'Syne', sans-serif;
+            font-size: 16px; font-weight: 600;
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; gap: 12px;
+        }
+        .table-title .badge {
+            font-size: 10px; font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+            letter-spacing: 0.05em;
+        }
+        .badge-new {
+            background: rgba(74, 222, 128, 0.12);
+            color: var(--green);
+            border: 1px solid rgba(74, 222, 128, 0.25);
+        }
+        .badge-scale {
+            background: rgba(99, 148, 255, 0.12);
+            color: #6394ff;
+            border: 1px solid rgba(99, 148, 255, 0.25);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+        }
+        thead th {
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 11px; font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        tbody td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+        td.metric-name {
+            font-family: 'Newsreader', serif;
+            font-size: 13px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        td.best {
+            color: var(--accent);
+            font-weight: 500;
+        }
+        td.teacher-col { color: var(--text-muted); }
+
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Human preference */
+        .pref-section {
+            margin-top: 60px;
+        }
+        .pref-bar-container {
+            max-width: 700px;
+            margin: 40px auto;
+        }
+        .pref-bar-labels {
+            display: flex; justify-content: space-between;
+            margin-bottom: 12px;
+            font-family: 'Syne', sans-serif;
+            font-size: 14px; font-weight: 600;
+        }
+        .pref-bar-labels .dmd-label { color: var(--baseline); }
+        .pref-bar-labels .msm-label { color: var(--accent); }
+        .pref-bar {
+            height: 48px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            display: flex;
+            position: relative;
+        }
+        .pref-segment {
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700; font-size: 18px;
+            transition: flex 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .pref-dmd {
+            background: linear-gradient(90deg, #3a4050, #4a5464);
+            color: #c0c8d4; flex: 0;
+        }
+        .pref-msm {
+            background: linear-gradient(90deg, #b8922e, var(--accent));
+            color: #1a1200; flex: 0;
+        }
+        .pref-segment.animated.pref-dmd { flex: 39.6; }
+        .pref-segment.animated.pref-msm { flex: 60.4; }
+
+        .pref-meta {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px; color: var(--text-muted);
+        }
+        .pref-meta strong {
+            color: var(--text-secondary);
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 40px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            max-width: 1400px; margin: 0 auto;
+        }
+        footer p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        footer .note {
+            font-style: italic;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0; transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav { padding: 12px 20px; }
+            nav .nav-links { display: none; }
+            .stats-strip { flex-direction: column; }
+            .hero h1 { font-size: 32px; }
+            .comparison-card { padding: 20px; }
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
+            max-width: 1400px; margin: 0 auto;
+        }
+
+        /* Tooltip for table headers */
+        .table-note {
+            padding: 12px 28px 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-style: italic;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Ablation highlight */
+        td.full-msm {
+            background: rgba(212, 168, 83, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- Navigation -->
+<nav>
+    <div class="logo">Motion Score Matching</div>
+    <div class="nav-links">
+        <a href="#vbench">VBench Comparisons</a>
+        <a href="#mixkit">Mixkit Comparisons</a>
+        <a href="#results">Quantitative Results</a>
+    </div>
+    <div class="speed-control">
+        <span>Speed</span>
+        <button class="speed-btn" data-speed="0.25">0.25×</button>
+        <button class="speed-btn" data-speed="0.5">0.5×</button>
+        <button class="speed-btn active" data-speed="1">1×</button>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-badge">ICML 2026 · Submission #27762</div>
+    <h1>Bringing <span class="highlight">Motion</span> Back</h1>
+    <p class="subtitle">
+        Supplementary video comparisons for <em>Integrated Motion Space for Video Distillation</em>.
+        All pairs are generated from identical prompts and random seeds.
+    </p>
+    <div class="stats-strip">
+        <div class="stat-item">
+            <div class="stat-value" data-count="60.4">0</div>
+            <div class="stat-label">Human Preference %</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" data-count="11" data-suffix="/16">0</div>
+            <div class="stat-label">VBench Dims Improved</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" data-count="17" data-suffix="×">0</div>
+            <div class="stat-label">HF Noise Reduction</div>
+        </div>
+    </div>
+</section>
+
+<!-- VBench Comparisons -->
+<div class="divider"></div>
+<section id="vbench">
+    <div class="section-header fade-in">
+        <div class="label">Comparison 01 — VBench Prompts</div>
+        <h2>Standard Benchmark Comparisons</h2>
+        <p>Side-by-side generation on VBench evaluation prompts. Baseline (DMD) on the left, our method (MSM) on the right. Videos are synchronized — use the global speed control to examine temporal coherence.</p>
+    </div>
+    <div id="vbench-grid"></div>
+</section>
+
+<!-- Mixkit Comparisons -->
+<div class="divider"></div>
+<section id="mixkit">
+    <div class="section-header fade-in">
+        <div class="label">Comparison 02 — Mixkit Prompts</div>
+        <h2>Complex Scene Comparisons</h2>
+        <p>Extended comparisons on Mixkit descriptive prompts featuring multi-object interactions, camera motion, human activity, and fine-grained detail.</p>
+    </div>
+    <div id="mixkit-grid"></div>
+</section>
+
+<!-- Quantitative Results -->
+<div class="divider"></div>
+<section id="results">
+    <div class="section-header fade-in">
+        <div class="label">Comparison 03 — Quantitative</div>
+        <h2>Evaluation Results</h2>
+        <p>VBench metrics, component ablation, and scaling analysis on Wan 2.1.</p>
+    </div>
+
+    <div class="results-grid">
+
+        <!-- Main VBench Table -->
+        <div class="table-container fade-in">
+            <div class="table-title">
+                VBench Evaluation (Wan 2.1 — 1.3B)
+            </div>
+            <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Teacher</th>
+                        <th>DMD</th>
+                        <th>MSM (Ours)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="metric-name">Subject Consistency</td><td class="teacher-col">0.9517</td><td>0.9620</td><td class="best">0.9780</td></tr>
+                    <tr><td class="metric-name">Background Consistency</td><td class="teacher-col">0.9793</td><td>0.9422</td><td class="best">0.9673</td></tr>
+                    <tr><td class="metric-name">Aesthetic Quality</td><td class="teacher-col">0.6465</td><td>0.6118</td><td class="best">0.6328</td></tr>
+                    <tr><td class="metric-name">Temporal Style</td><td class="teacher-col">0.2361</td><td>0.2265</td><td class="best">0.2370</td></tr>
+                    <tr><td class="metric-name">Overall Consistency</td><td class="teacher-col">0.2328</td><td>0.2323</td><td class="best">0.2372</td></tr>
+                    <tr><td class="metric-name">Human Action</td><td class="teacher-col">0.7340</td><td>0.7300</td><td class="best">0.7820</td></tr>
+                    <tr><td class="metric-name">Temporal Flickering</td><td class="teacher-col">0.9917</td><td>0.9807</td><td class="best">0.9939</td></tr>
+                    <tr><td class="metric-name">Motion Smoothness</td><td class="teacher-col">0.9824</td><td>0.9832</td><td class="best">0.9899</td></tr>
+                    <tr><td class="metric-name">Multiple Objects</td><td class="teacher-col">0.5596</td><td>0.6189</td><td class="best">0.6820</td></tr>
+                    <tr><td class="metric-name">Scene</td><td class="teacher-col">0.2435</td><td>0.2313</td><td class="best">0.2484</td></tr>
+                    <tr><td class="metric-name">Appearance Style</td><td class="teacher-col">0.1998</td><td>0.1933</td><td class="best">0.1953</td></tr>
+                    <tr><td class="metric-name">Trajectory Tortuosity ↑</td><td class="teacher-col">0.3366</td><td>0.2416</td><td class="best">0.3093</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <div class="table-note">↑ = higher is better. Gold highlights indicate the best distilled result. MSM leads on 11 of 12 displayed metrics.</div>
+        </div>
+
+        <!-- 14B Scaling -->
+        <div class="table-container fade-in">
+            <div class="table-title">
+                Wan 2.1 — 14B Scaling
+                <span class="badge badge-scale">14B</span>
+                <span class="badge badge-new">New</span>
+            </div>
+            <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>DMD</th>
+                        <th>MSM (Ours)</th>
+                        <th>Δ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="metric-name">Subject Consistency</td><td>0.749</td><td class="best">0.818</td><td class="best">+0.069</td></tr>
+                    <tr><td class="metric-name">Background Consistency</td><td>0.891</td><td class="best">0.902</td><td class="best">+0.011</td></tr>
+                    <tr><td class="metric-name">Aesthetic Quality</td><td>0.331</td><td class="best">0.501</td><td class="best">+0.170</td></tr>
+                    <tr><td class="metric-name">Temporal Style</td><td>0.050</td><td class="best">0.127</td><td class="best">+0.077</td></tr>
+                    <tr><td class="metric-name">Overall Consistency</td><td>0.053</td><td class="best">0.112</td><td class="best">+0.059</td></tr>
+                    <tr><td class="metric-name">Human Action</td><td>0.108</td><td class="best">0.392</td><td class="best">+0.284</td></tr>
+                    <tr><td class="metric-name">Temporal Flickering</td><td>0.961</td><td class="best">0.967</td><td class="best">+0.006</td></tr>
+                    <tr><td class="metric-name">Motion Smoothness</td><td>0.975</td><td>0.971</td><td>−0.004</td></tr>
+                    <tr><td class="metric-name">Multiple Objects</td><td>0.069</td><td class="best">0.250</td><td class="best">+0.181</td></tr>
+                    <tr><td class="metric-name">Scene</td><td>0.033</td><td class="best">0.218</td><td class="best">+0.185</td></tr>
+                    <tr><td class="metric-name">Appearance Style</td><td>0.219</td><td>0.216</td><td>−0.003</td></tr>
+                    <tr><td class="metric-name">Trajectory Tortuosity ↑</td><td>0.140</td><td class="best">0.201</td><td class="best">+0.061</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <div class="table-note">Both trained for 8000 steps on 8 GPUs. MSM gains grow substantially at 14B scale — Human Action improves by +0.284.</div>
+        </div>
+
+        <!-- Ablation -->
+        <div class="table-container fade-in">
+            <div class="table-title">
+                Component Ablation
+                <span class="badge badge-new">New</span>
+            </div>
+            <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Teacher</th>
+                        <th>DMD</th>
+                        <th>w/o Both</th>
+                        <th>w/o TMS</th>
+                        <th>w/o Anchor</th>
+                        <th>Full MSM</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="metric-name">Subject Consist.</td><td class="teacher-col">0.9517</td><td>0.9620</td><td>0.9921</td><td>0.9908</td><td>0.9892</td><td class="full-msm">0.9780</td></tr>
+                    <tr><td class="metric-name">Background Consist.</td><td class="teacher-col">0.9793</td><td>0.9422</td><td>0.9854</td><td>0.9824</td><td>0.9768</td><td class="full-msm">0.9673</td></tr>
+                    <tr><td class="metric-name">Aesthetic Quality</td><td class="teacher-col">0.6465</td><td>0.6118</td><td>0.6379</td><td>0.6837</td><td>0.6328</td><td class="full-msm">0.6328</td></tr>
+                    <tr><td class="metric-name">Temporal Style</td><td class="teacher-col">0.2361</td><td>0.2265</td><td>0.2202</td><td>0.2237</td><td>0.2275</td><td class="full-msm best">0.2370</td></tr>
+                    <tr><td class="metric-name">Overall Consist.</td><td class="teacher-col">0.2328</td><td>0.2323</td><td>0.2261</td><td>0.2292</td><td>0.2287</td><td class="full-msm best">0.2372</td></tr>
+                    <tr><td class="metric-name">Human Action</td><td class="teacher-col">0.7340</td><td>0.7300</td><td>0.724</td><td>0.7300</td><td>0.774</td><td class="full-msm best">0.7820</td></tr>
+                    <tr><td class="metric-name">Temporal Flickering</td><td class="teacher-col">0.9917</td><td>0.9807</td><td>0.9965</td><td>0.9951</td><td>0.9940</td><td class="full-msm">0.9939</td></tr>
+                    <tr><td class="metric-name">Motion Smoothness</td><td class="teacher-col">0.9824</td><td>0.9832</td><td>0.9937</td><td>0.9929</td><td>0.9910</td><td class="full-msm">0.9899</td></tr>
+                    <tr><td class="metric-name">Multiple Objects</td><td class="teacher-col">0.5596</td><td>0.6189</td><td>0.6742</td><td>0.6761</td><td>0.7148</td><td class="full-msm">0.6820</td></tr>
+                    <tr><td class="metric-name">Scene</td><td class="teacher-col">0.2435</td><td>0.2313</td><td>0.2653</td><td>0.2493</td><td>0.3054</td><td class="full-msm">0.2484</td></tr>
+                    <tr><td class="metric-name">Appearance Style</td><td class="teacher-col">0.1998</td><td>0.1933</td><td>0.1956</td><td>0.1929</td><td>0.1973</td><td class="full-msm">0.1953</td></tr>
+                    <tr><td class="metric-name">Traj. Tortuosity ↑</td><td class="teacher-col">0.3366</td><td>0.2416</td><td>0.3201</td><td>0.3101</td><td>0.4150</td><td class="full-msm">0.3093</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <div class="table-note">Full MSM uniquely maximizes the dynamic attributes most relevant to motion distillation — Human Action, Temporal Style, Overall Consistency.</div>
+        </div>
+    </div>
+
+    <!-- Human Preference -->
+    <div class="pref-section fade-in">
+        <div class="section-header" style="text-align:center; display:flex; flex-direction:column; align-items:center;">
+            <div class="label">Human Preference Study</div>
+            <h2 style="margin-bottom: 8px;">60.4% Prefer MSM</h2>
+            <p>10 participants × 4,720 randomized video pairs each</p>
+        </div>
+        <div class="pref-bar-container">
+            <div class="pref-bar-labels">
+                <span class="dmd-label">DMD — 39.6%</span>
+                <span class="msm-label">MSM (Ours) — 60.4%</span>
+            </div>
+            <div class="pref-bar">
+                <div class="pref-segment pref-dmd">39.6%</div>
+                <div class="pref-segment pref-msm">60.4%</div>
+            </div>
+            <div class="pref-meta">
+                <strong>47,200</strong> total ratings &nbsp;·&nbsp; <strong>28,517</strong> MSM vs <strong>18,683</strong> DMD
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p class="note">
+        Anonymous supplementary material for ICML 2026 Submission #27762.<br>
+        All videos generated with identical prompts, seeds, and compute budget.<br>
+        Baseline: DMD (Distribution Matching Distillation) &nbsp;·&nbsp; Ours: MSM (Motion Score Matching)
+    </p>
+</footer>
+
+<script>
+// ── Data ──
+const vbenchPrompts = [
+    "a bear.",
+    "A beautiful coastal beach in spring, waves lapping on sand by Vincent van Gogh.",
+    "A couple in formal evening wear going home get caught in a heavy downpour with umbrellas, featuring a steady and smooth perspective.",
+    "a cow and an elephant.",
+    "A cute happy Corgi playing in park, sunset.",
+    "a dining table.",
+    "a dog playing in park.",
+    "a green bicycle.",
+    "A happy fuzzy panda playing guitar nearby a campfire, snow mountain in the background.",
+    "an ice cream is melting on the table."
+];
+
+const mixkitPrompts = [
+    "The video showcases a typical urban street scene with multi-story residential buildings in the background and several vehicles, including a blue truck and a red car, parked on the street. Initially, a person is seen standing next to the blue truck, engaging in some activity, while another individual walks past the parked cars. As the video progresses, the scene remains consistent with the urban setting and the positions of the vehicles unchanged. However, the actions of the individuals evolve slightly; one person continues to walk past the parked cars, while the other individual's activity near the blue truck persists. The overall environment and layout of the street remain consistent throughout the video, with the primary change being the subtle movements and actions of the people present.",
+    "The video showcases a food preparation scene on a wooden cutting board against a light green background. Initially, a fish fillet is seen, accompanied by a small glass bowl filled with chopped green herbs or greens. An orange object, possibly a kitchen appliance or utensil, is blurred in the background. As the video progresses, a purple flower, likely a rose, is introduced next to the fish fillet, indicating the addition of a decorative or garnishing element to the food preparation. Throughout the video, the setting remains consistent, suggesting a culinary context for the preparation of the fish dish, potentially enhanced by the inclusion of the garnishing flower.",
+    "The video depicts a person wearing a black coat and hat, standing in a dimly lit indoor room or interior space. They are looking down at an old, weathered globe placed on a wooden surface in front of them. The background is slightly blurred but shows some furniture or decor items, suggesting an indoor setting. Throughout the video, the person's posture and position remain unchanged, and the moody, somber atmosphere with muted colors and shadows persists. There are no significant changes observed in the scene or the person's actions.",
+    "The video showcases a vehicle, likely a car or SUV, traveling along a well-maintained paved road. The road is marked with parallel white lane dividers, indicating clearly demarcated lanes. Throughout the journey, the vehicle's rear lights are illuminated, signaling its movement. The camera's perspective is from within the vehicle, providing a view looking straight ahead along the road. The surrounding environment remains obscured, keeping the focus on the road and the moving vehicle.",
+    "The video begins with a completely black screen, transitioning to an aerial view of a snow-covered mountainous landscape. This scene showcases evergreen trees with their dark green foliage against the bright white snow. A ski lift system is visible in the distance, with chairs suspended from cables running parallel to each other, indicating a stationary ski lift. The setting is a serene winter scene in a mountainous region, likely a ski resort or recreational area.",
+    "The video showcases an intense fire burning materials, initially depicted through a close-up view that highlights the bright orange and yellow hues of the flames against a dark background. As the fire continues to burn, the composition slightly shifts to reveal more of the smoky, dark background, with hints of red and purple tones becoming visible through the flickering flames. The flames evolve, taking on more elongated, swirling shapes, suggesting changes in the burning materials or air currents. Despite the evolving nature of the fire, its overall intensity remains high, with the flames casting intricate patterns of light and shadow that illuminate the surrounding darkness and create an ethereal glow.",
+    "The video begins with a scene of a person wearing glasses and a white collared shirt, with their hands raised in front of their face against a vibrant, colorful background featuring abstract shapes and patterns in shades of green, orange, and red, creating a vivid and artistic atmosphere. As the video progresses, the background shifts to a solid brown color, eliminating the previously colorful mural and focusing more intently on the person's face and upper body. The person's facial expression appears to become more intense or serious compared to the initial frame, suggesting a change in their demeanor or the scene's tone.",
+    "The video presents a close-up view of a green lizard or reptile, focusing on its scaly skin texture and eye. The creature's skin is prominently displayed with a pattern of raised bumps and ridges, and its eye has a distinct black pupil surrounded by a green iris. The background remains consistently blurred, providing a dark contrast that accentuates the vivid green color of the reptile's body. Throughout the video, there is no noticeable change in the positioning or orientation of the lizard, and the camera angle and framing remain unchanged, capturing the intricate details of the reptile's head and upper body against the plain backdrop.",
+    "The video opens with a close-up view of a person's face, initially showing their eyes closed and directed slightly downward. The individual has dark hair and features markings or designs applied to their skin, including circuit board patterns on one cheek and a small object resembling a microchip near their ear. The background is blurred with shades of blue and purple, creating a moody atmosphere under warm, reddish lighting that accentuates the person's features. As the video progresses, the person's eyes open, revealing a focused and serious expression. Their gaze shifts to be directed straight ahead, maintaining the moody, atmospheric lighting with prominent blue and purple hues surrounding their face.",
+    "The video depicts a man and a young girl riding a bicycle together on a paved path in a park or recreational area. The girl is seated on the bicycle, wearing a pink helmet and pedaling with her feet, while the man stands behind her, holding onto the handlebars and assisting her with the ride. Both are dressed in casual outdoor attire. The background features trees and a playground area, with the path lined with yellow markings, indicating a park-like setting. The scene remains consistent, with no significant changes in the actions or environment from start to finish."
+];
+
+const mixkitShortTitles = [
+    "Urban Street Scene",
+    "Food Preparation",
+    "Globe in Dim Room",
+    "Vehicle on Road",
+    "Snow Mountain Aerial",
+    "Burning Fire",
+    "Colorful Portrait",
+    "Green Lizard Close-up",
+    "Cyberpunk Portrait",
+    "Bicycle in Park"
+];
+
+// ── Render comparison cards ──
+function renderCards(containerId, prompts, dataset, shortTitles) {
+    const container = document.getElementById(containerId);
+    prompts.forEach((prompt, i) => {
+        const num = String(i + 1).padStart(2, '0');
+        const videoNum = i + 1;
+        const dmdPath = `VisualComparison/${dataset}/DMD/video_${videoNum}.mp4`;
+        const msmPath = `VisualComparison/${dataset}/MSM/video_${videoNum}.mp4`;
+        const displayPrompt = shortTitles ? `<strong>${shortTitles[i]}</strong> — ${prompt}` : prompt;
+
+        const card = document.createElement('div');
+        card.className = 'comparison-card';
+        card.innerHTML = `
+            <div class="card-header">
+                <span class="card-number">${num}</span>
+                <div class="card-prompt">${displayPrompt}</div>
+            </div>
+            <div class="video-pair">
+                <div class="video-wrapper">
+                    <span class="video-label baseline">Baseline (DMD)</span>
+                    <video muted loop playsinline preload="none" data-role="dmd">
+                        <source src="${dmdPath}" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-wrapper">
+                    <span class="video-label ours">Ours (MSM)</span>
+                    <video muted loop playsinline preload="none" data-role="msm">
+                        <source src="${msmPath}" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+            <div class="playback-controls">
+                <button class="play-btn" aria-label="Play/Pause">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+                </button>
+                <div class="progress-track">
+                    <div class="progress-fill"></div>
+                </div>
+                <span class="time-display">0:00</span>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+renderCards('vbench-grid', vbenchPrompts, 'VBench', null);
+renderCards('mixkit-grid', mixkitPrompts, 'Mixkit', mixkitShortTitles);
+
+// ── Speed control ──
+let globalSpeed = 1;
+document.querySelectorAll('.speed-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        globalSpeed = parseFloat(btn.dataset.speed);
+        document.querySelectorAll('video').forEach(v => { v.playbackRate = globalSpeed; });
+    });
+});
+
+// ── Video sync and IntersectionObserver ──
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        const card = entry.target;
+        const videos = card.querySelectorAll('video');
+        if (entry.isIntersecting) {
+            card.classList.add('visible');
+            videos.forEach(v => {
+                if (v.preload === 'none') v.preload = 'auto';
+                v.playbackRate = globalSpeed;
+                v.play().catch(() => {});
+            });
+        } else {
+            videos.forEach(v => v.pause());
+        }
+    });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.comparison-card').forEach(card => observer.observe(card));
+
+// ── Play/Pause buttons ──
+document.querySelectorAll('.comparison-card').forEach(card => {
+    const btn = card.querySelector('.play-btn');
+    const videos = card.querySelectorAll('video');
+    const progressFill = card.querySelector('.progress-fill');
+    const timeDisplay = card.querySelector('.time-display');
+    let isPlaying = true;
+
+    const pauseIcon = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+    const playIcon = '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>';
+
+    btn.addEventListener('click', () => {
+        if (isPlaying) {
+            videos.forEach(v => v.pause());
+            btn.innerHTML = playIcon;
+        } else {
+            videos.forEach(v => { v.playbackRate = globalSpeed; v.play().catch(() => {}); });
+            btn.innerHTML = pauseIcon;
+        }
+        isPlaying = !isPlaying;
+    });
+
+    // Progress bar & sync
+    const dmdVideo = card.querySelector('[data-role="dmd"]');
+    if (dmdVideo) {
+        dmdVideo.addEventListener('timeupdate', () => {
+            if (dmdVideo.duration) {
+                const pct = (dmdVideo.currentTime / dmdVideo.duration) * 100;
+                progressFill.style.width = pct + '%';
+                const s = Math.floor(dmdVideo.currentTime);
+                const m = Math.floor(s / 60);
+                timeDisplay.textContent = m + ':' + String(s % 60).padStart(2, '0');
+            }
+        });
+
+        dmdVideo.addEventListener('play', () => {
+            btn.innerHTML = pauseIcon;
+            isPlaying = true;
+        });
+        dmdVideo.addEventListener('pause', () => {
+            btn.innerHTML = playIcon;
+            isPlaying = false;
+        });
+    }
+
+    // Seek via progress bar
+    const progressTrack = card.querySelector('.progress-track');
+    progressTrack.addEventListener('click', (e) => {
+        const rect = progressTrack.getBoundingClientRect();
+        const ratio = (e.clientX - rect.left) / rect.width;
+        videos.forEach(v => {
+            if (v.duration) v.currentTime = ratio * v.duration;
+        });
+    });
+
+    // Sync MSM to DMD on loop restart
+    const msmVideo = card.querySelector('[data-role="msm"]');
+    if (dmdVideo && msmVideo) {
+        dmdVideo.addEventListener('seeked', () => {
+            if (Math.abs(msmVideo.currentTime - dmdVideo.currentTime) > 0.2) {
+                msmVideo.currentTime = dmdVideo.currentTime;
+            }
+        });
+        // Re-sync every 3 seconds
+        setInterval(() => {
+            if (!dmdVideo.paused && msmVideo.duration && dmdVideo.duration) {
+                if (Math.abs(msmVideo.currentTime - dmdVideo.currentTime) > 0.15) {
+                    msmVideo.currentTime = dmdVideo.currentTime;
+                }
+            }
+        }, 3000);
+    }
+});
+
+// ── Scroll animations for sections ──
+const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+    });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+
+// ── Animated stat counters ──
+const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        if (el.dataset.animated) return;
+        el.dataset.animated = 'true';
+
+        const target = parseFloat(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const isDecimal = String(target).includes('.');
+        const duration = 1200;
+        const start = performance.now();
+
+        function tick(now) {
+            const t = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            const current = eased * target;
+            el.textContent = (isDecimal ? current.toFixed(1) : Math.round(current)) + suffix;
+            if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+    });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-value').forEach(el => statObserver.observe(el));
+
+// ── Animated preference bar ──
+const prefObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.querySelectorAll('.pref-segment').forEach(seg => {
+                seg.classList.add('animated');
+            });
+        }
+    });
+}, { threshold: 0.3 });
+document.querySelectorAll('.pref-bar').forEach(el => prefObserver.observe(el));
+</script>
+
+</body>
+</html>
